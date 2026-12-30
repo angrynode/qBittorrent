@@ -1,0 +1,19 @@
+# Show available recipes to run
+default:
+    just --list
+
+# Run checks on typings
+check:
+    mypy --strict .
+
+# Apply formatting
+format:
+    ruff format .
+        .
+    just \
+        --fmt \
+        --unstable
+
+# Run static analyzer
+lint:
+    ruff check --ignore TRY004,TRY002,SIM115 .

@@ -28,11 +28,11 @@ jobs:
         run: |
           pip install \
             --uploaded-prior-to P3D \
-            bandit mypy pycodestyle pyflakes pyright ruff
+            bandit mypy pycodestyle pyflakes pyright ruff types-requests
 
       - name: Gather files (auxiliary scripts)
         run: |
-          export "PY_FILES=$(find . -type f -name '*.py' ! -path '*searchengine*' -printf '%p ')"
+          export "PY_FILES=$(find . -type f -name '*.py' ! -path '*searchengine*' ! -path '*test/api*' -printf '%p ')"
           echo $PY_FILES
           echo "PY_FILES=$PY_FILES" >> "$GITHUB_ENV"
 
@@ -94,3 +94,20 @@ jobs:
       - name: Build code (search engine)
         working-directory: src/searchengine/nova3
         run: uv run just build
+
+      - name: Check typings (WebAPI tests)
+        working-directory: test/api
+        run: uvx --with types-requests mypy --strict .
+
+      - name: Lint code (WebAPI tests)
+        working-directory: test/api
+        run: |
+          uvx ruff check --ignore TRY004,TRY002,SIM115 .
+
+      - name: Format code (WebAPI tests)
+        working-directory: test/api
+        run: |
+          uvx ruff format .
+          # For some reason just doesn't come packaged with dateutil
+          uvx --with python-dateutil just --fmt --unstable
+          git diff --exit-code

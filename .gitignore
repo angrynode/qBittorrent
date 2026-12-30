@@ -41,3 +41,8 @@ src/icons/skin/build-icons/icons/*.png
 
 # CMake build directory
 build/
+
+# qBittorrent profile used in tests
+test/api/ci_profile
+# API test pre-compiled files
+test/api/**/*.pyc

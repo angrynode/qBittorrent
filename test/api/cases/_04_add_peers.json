@@ -1,0 +1,27 @@
+{
+  "full_update": true,
+  "peers": {
+    "127.0.0.1:50000": {
+      "client": "",
+      "connection": "\u03bcTP",
+      "contribution": 0,
+      "country": null,
+      "country_code": null,
+      "dl_speed": 0,
+      "downloaded": 0,
+      "files": "",
+      "flags": "P",
+      "flags_desc": "P = \u03bcTP",
+      "host_name": "",
+      "ip": "127.0.0.1",
+      "peer_id_client": "",
+      "port": 50000,
+      "progress": 0,
+      "relevance": 0,
+      "up_speed": 0,
+      "uploaded": 0
+    }
+  },
+  "rid": 1,
+  "show_flags": false
+}
